@@ -1,0 +1,4 @@
+# Libraries needed for DEVELOPMENT / TESTING (not shipped in Docker).
+-r requirements.txt    # include everything from requirements.txt
+pytest==8.3.4          # test runner
+pytest-cov==7.1.0      # measures test coverage (installs "coverage" too)
