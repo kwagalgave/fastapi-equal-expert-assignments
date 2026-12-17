@@ -2,3 +2,5 @@
 fastapi==0.115.6       # web framework
 uvicorn==0.34.0        # web server that runs the FastAPI app
 httpx==0.28.1          # HTTP client used to call GitHub
+pytest
+pytest-cov 
