@@ -101,10 +101,6 @@ http://localhost:8080/health
 List gists
 http://localhost:8080/octocat
 List of gists
-3
-Pagination
-http://localhost:8080/octocat?page=2&per_page=2
-2 gists from page 2
 4
 Unknown user or user with no public gists
 http://localhost:8080/this-user-does-not-exist-xyz
