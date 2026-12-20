@@ -129,7 +129,6 @@ def list_user_gists(
     # (On errors GitHub sends a dict like {"message": "..."} instead of a
     # list, so reading it as a list of gists would crash.)
     if response.status_code == 404:
-        # GitHub says this user does not exist -> pass that on as 404.
         raise HTTPException(status_code=404, detail="User not found")
 
     if response.status_code != 200:
@@ -141,7 +140,10 @@ def list_user_gists(
         )
 
     # Step 3: convert JSON text to Python objects and simplify each gist.
-    gists = [simplify_gist(gist) for gist in response.json()]
+    gists = response.json()
+    if page == 1 and not gists:
+        raise HTTPException(status_code=404, detail="User not found")
+
 
     # FastAPI automatically turns the returned list back into JSON for the client.
-    return gists
+    return [simplify_gist(gist) for gist in gists]

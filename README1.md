@@ -77,9 +77,9 @@ Status codes
 Code
 Meaning
 `200`
-Success, returns the list of gists (possibly empty for a page with no results)
+Success, returns the list of gists (possibly empty after page 1)
 `404`
-User not found
+User not found (unknown account or no public gists on page 1)
 `422`
 Invalid input, e.g. `bad_name!` or `per_page=500`
 `502`
@@ -106,7 +106,7 @@ Pagination
 http://localhost:8080/octocat?page=2&per_page=2
 2 gists from page 2
 4
-Unknown user
+Unknown user or user with no public gists
 http://localhost:8080/this-user-does-not-exist-xyz
 404 `User not found`
 5
@@ -154,8 +154,8 @@ Real GitHub call for `octocat` returns gists (needs internet)
 Response contains only the 5 useful fields
 `python -m pytest -v tests/test_api.py::test_gists_are_simplified`
 4
-Empty result returns an empty list
-`python -m pytest -v tests/test_api.py::test_blank_response_returns_empty_list`
+An empty first page returns 404. Later empty pages return 200 and an empty list.
+`python -m pytest -v tests/test_api.py::test_no_public_gists_returns_404 tests/test_api.py::test_empty_later_page_returns_empty_list`
 5
 GitHub error message returns 502, no crash
 `python -m pytest -v tests/test_api.py::test_github_error_body_does_not_crash`

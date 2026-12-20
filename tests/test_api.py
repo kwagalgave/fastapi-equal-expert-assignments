@@ -107,10 +107,16 @@ def test_gists_are_simplified(monkeypatch):
     ]
 
 
-def test_blank_response_returns_empty_list(monkeypatch):
-    """If GitHub returns an empty list, we return it as a successful response."""
+def test_no_public_gists_returns_404(monkeypatch):
     fake_github(monkeypatch, 200, [])
     response = client.get("/someone")
+    assert response.status_code == 404
+    assert response.json() == {"detail": "User not found"}
+
+
+def test_empty_later_page_returns_empty_list(monkeypatch):
+    fake_github(monkeypatch, 200, [])
+    response = client.get("/someone?page=2")
     assert response.status_code == 200
     assert response.json() == []
 
