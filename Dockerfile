@@ -19,13 +19,16 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 
 # Copy ONLY the requirements first and install them.
-# Docker caches this step, so rebuilding after a code change is fast. security best practice: don't run as the "root" (admin) user.
+# Docker caches this step, so rebuilding after a code change is fast.
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt && useradd --create-home appuser && USER appuser
+RUN pip install --no-cache-dir -r requirements.txt \
+    && useradd --create-home appuser
 
 # Now copy our application code.
 COPY app/ ./app/
 
+# Run the application as a non-root user.
+USER appuser
 
 # Document that the app listens on port 8080.
 EXPOSE 8080
